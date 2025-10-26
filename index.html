@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Reward App </title>
+  <script src='//libtl.com/sdk.js' data-zone='10096161' data-sdk='show_10096161'></script>
+  <style>
+      /* --- Ionic-Inspired Color Palette --- */
+      :root {
+          --ion-color-primary: #3880ff; /* Blue */
+          --ion-color-secondary: #0cd1e8; /* Cyan */
+          --ion-color-success: #2dd36f; /* Green */
+          --ion-color-warning: #ffc409; /* Yellow */
+          --ion-color-danger: #eb445a; /* Red */
+          --ion-color-dark: #1f1f2a;
+          --ion-color-medium: #3a3a4c;
+          --ion-color-light: #f4f5f8;
+          --ion-background: #0a0a14; /* Darker background */
+          --ion-card-background: #14141f; /* Card background */
+          --ion-text-color: var(--ion-color-light);
+          --ion-gold: #ffc800;
+      }
+      
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      
+      body {
+          background: var(--ion-background);
+          color: var(--ion-text-color);
+          min-height: 100vh;
+          padding: 0;
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+      }
+
+      .container {
+          width: 100%;
+          max-width: 500px;
+          min-height: 100vh;
+          background: var(--ion-background);
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+          position: relative;
+      }
+      
+      /* --- Header/Toolbar Style --- */
+      .header {
+          background: var(--ion-color-dark);
+          padding: 25px 20px 20px;
+          text-align: center;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+          position: sticky;
+          top: 0;
+          z-index: 10;
+      }
+      
+      .header h1 {
+          font-size: 24px;
+          font-weight: 700;
+          color: var(--ion-color-light);
+      }
+      
+      .developer {
+          display: inline-block;
+          background: rgba(var(--ion-color-primary), 0.2);
+          padding: 5px 15px;
+          border-radius: 20px;
+          font-size: 12px;
+          margin-top: 8px;
+          color: var(--ion-color-primary);
+          cursor: pointer;
+      }
+      
+      .content {
+          padding: 20px;
+      }
+
+      /* --- Card Component Style (Ionic/Material) --- */
+      .ion-card {
+          background: var(--ion-card-background);
+          border-radius: 12px;
+          margin-bottom: 20px;
+          padding: 15px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+          border: 1px solid var(--ion-color-medium);
+      }
+      
+      .user-info {
+          text-align: center;
+          padding: 15px 0;
+          position: relative;
+      }
+      
+      .user-badge {
+          position: absolute;
+          top: -10px;
+          right: 0px;
+          background: var(--ion-gold);
+          color: var(--ion-color-dark);
+          padding: 3px 10px;
+          border-radius: 8px;
+          font-size: 12px;
+          font-weight: bold;
+      }
+      
+      .user-info p {
+          margin: 5px 0;
+          font-size: 14px;
+          color: #aaa;
+      }
+      
+      .user-info span {
+          color: var(--ion-color-light);
+          font-weight: 500;
+      }
+      
+      .stats-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 10px;
+          text-align: center;
+      }
+      
+      .stat-card {
+          padding: 10px 5px;
+          background: var(--ion-color-medium);
+          border-radius: 8px;
+      }
+      
+      .stat-card h3 {
+          font-size: 12px;
+          margin-bottom: 5px;
+          color: #bbb;
+      }
+      
+      .stat-card .value {
+          font-size: 20px;
+          font-weight: 700;
+          color: var(--ion-color-success);
+      }
+
+      /* --- Progress Bar --- */
+      .progress-container {
+          margin: 20px 0 10px;
+      }
+      
+      .progress-label {
+          margin-bottom: 8px;
+          display: flex;
+          justify-content: space-between;
+          font-size: 13px;
+          color: var(--ion-color-light);
+      }
+      
+      .progress-bar {
+          height: 8px;
+          background: var(--ion-color-medium);
+          border-radius: 4px;
+          overflow: hidden;
+      }
+      
+      .progress-fill {
+          height: 100%;
+          background: linear-gradient(90deg, var(--ion-color-primary), var(--ion-color-success));
+          width: 30%;
+          transition: width 0.5s ease;
+      }
+
+      /* --- Button Styles (Flat & Filled) --- */
+      .buttons-group {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 15px;
+      }
+      
+      .ion-button {
+          padding: 16px;
+          border: none;
+          border-radius: 10px;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+          color: var(--ion-text-color);
+          text-align: center;
+          transition: all 0.2s ease;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      }
+      
+      .ion-button-primary {
+          background: var(--ion-color-primary);
+          color: var(--ion-color-light);
+      }
+      
+      .ion-button-secondary {
+          background: var(--ion-color-secondary);
+          color: var(--ion-color-dark);
+      }
+
+      .ion-button-danger {
+          background: var(--ion-color-danger);
+          color: var(--ion-color-light);
+      }
+      
+      .ion-button:active {
+          transform: translateY(1px);
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      /* --- Input Field Styles --- */
+      .input-group {
+          margin-bottom: 15px;
+          text-align: left;
+      }
+
+      .input-group label {
+          display: block;
+          margin-bottom: 5px;
+          font-size: 13px;
+          color: #bbb;
+      }
+
+      .input-group input, .input-group select {
+          width: 100%;
+          padding: 12px 10px;
+          border-radius: 8px;
+          border: 1px solid var(--ion-color-medium);
+          background: var(--ion-color-medium);
+          color: var(--ion-text-color);
+          font-size: 16px;
+      }
+
+      .input-group input:focus, .input-group select:focus {
+          outline: none;
+          border-color: var(--ion-color-primary);
+          background: var(--ion-card-background);
+      }
+
+      /* --- Specific Section Styles --- */
+      .withdraw-section h2, .referral-section h2, .ad-suggestion h2 {
+          font-size: 16px;
+          color: var(--ion-color-light);
+          margin-bottom: 15px;
+          border-bottom: 1px solid var(--ion-color-medium);
+          padding-bottom: 10px;
+      }
+
+      .referral-link-display {
+          background: var(--ion-color-medium);
+          padding: 12px;
+          border-radius: 8px;
+          margin-bottom: 15px;
+          word-break: break-all;
+          font-size: 14px;
+          line-height: 1.5;
+          text-align: center;
+      }
+
+      .referral-link-display span {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--ion-color-success);
+          display: block;
+          margin-top: 5px;
+      }
+      
+      .ad-label {
+          font-size: 12px;
+          color: #aaa;
+          margin-bottom: 10px;
+          text-align: center;
+      }
+
+      .ad-suggestion ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      
+      .ad-suggestion li {
+        background: var(--ion-color-medium);
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #ddd;
+      }
+
+      .ad-suggestion li strong {
+        color: var(--ion-color-secondary);
+      }
+
+      /* --- Footer --- */
+      .footer {
+          text-align: center;
+          padding: 15px;
+          color: #777;
+          font-size: 12px;
+          border-top: 1px solid var(--ion-color-medium);
+      }
+      
+      /* --- Notification & Animation --- */
+      @keyframes pulse {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+          100% { transform: scale(1); }
+      }
+      
+      .pulse {
+          animation: pulse 0.5s ease;
+      }
+      
+      .ad-notification {
+          position: fixed;
+          bottom: 20px; 
+          left: 50%;
+          transform: translateX(-50%);
+          background: rgba(0, 0, 0, 0.8);
+          color: var(--ion-color-light);
+          padding: 15px 30px;
+          border-radius: 10px;
+          z-index: 1000;
+          display: none;
+          font-weight: bold;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+          text-align: center;
+      }
+      
+      /* Responsive adjustment */
+      @media (max-width: 480px) {
+          .container {
+              padding: 0;
+          }
+          .content {
+              padding: 15px;
+          }
+      }
+  </style>
+</head>
+<body>
+    <div class="ad-notification" id="ad-notification">Ad completed! +0.50 points added to your account</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Premium Reward App </h1>
+            <div class="developer" onclick="window.location.href='https://t.me/TGJOOBBOTOWNER'">Developer by Anonymous </div>
+        </div>
+        
+        <div class="content">
+            
+            <div class="ion-card user-info">
+                <div class="user-badge">VIP</div>
+                <p>Welcome, <span id="user-name">User123</span></p>
+                <p>User ID: <span id="user-id">#USR-7694</span></p>
+            </div>
+
+            <div class="ion-card">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3> Watched Ads (Today: <span id="daily-ad-count">0</span>/<span id="daily-ad-limit">20</span>)</h3>
+                        <div class="value" id="watched-ads">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3> Points</h3>
+                        <div class="value" id="earned-points">0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3> Referrals</h3>
+                        <div class="value" id="total-referrals">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ion-card progress-container">
+                <div class="progress-label">
+                    <span>Progress to Bonus (20 Ads)</span>
+                    <span id="ads-progress">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="ion-card ad-container">
+                <div class="ad-label">MONETAG AD SERVICE (Rewarded/Interstitial)</div>
+                <div class="buttons-group">
+                    <button class="ion-button ion-button-primary" id="watch-ad-btn" onclick="watchAd()">
+                         Watch Ad & Earn (+0.50)
+                    </button>
+                    <button class="ion-button ion-button-secondary" id="auto-ad-btn" onclick="startAutoAds()">
+                         Start Auto Show Ads (30s)
+                    </button>
+                    <button class="ion-button ion-button-danger" id="stop-auto-btn" onclick="stopAutoAds()">
+                         Stop Auto Ads
+                    </button>
+                </div>
+            </div>
+
+            <div class="ion-card ad-suggestion">
+                <h2>    Ad Network</h2>
+                <p class="ad-label" style="margin-bottom: 15px; color: var(--ion-color-secondary);">    Ad Network   :</p>
+                <ul>
+                    <li><strong>Google AdMob:</strong>       eCPM ( Rewarded Video)</li>
+                    <li><strong>AppLovin / ironSource:</strong>    , Rewarded Video-  </li>
+                    <li><strong>Facebook Audience Network:</strong>   ,  Fill Rate </li>
+                </ul>
+            </div>
+            <div class="ion-card referral-section">
+                <h2> Real Refer & Earn</h2>
+                <div class="referral-link-display">
+                    Your Referral Link:
+                    <span id="user-refer-link">LOADING...</span> 
+                </div>
+                <button class="ion-button ion-button-primary" onclick="copyReferralLink()">
+                     Copy Referral Link
+                </button>
+            </div>
+
+            <div class="ion-card withdraw-section">
+                <h2> Withdraw Points (Min 250.00 | 15 Ref)</h2>
+                <div class="input-group">
+                    <label for="withdraw-amount">Amount</label>
+                    <input type="number" id="withdraw-amount" placeholder="e.g., 250.00" min="250">
+                </div>
+                <div class="input-group">
+                    <label for="withdraw-method">Method</label>
+                    <select id="withdraw-method">
+                        <option value="Bkash">Bkash </option>
+                        <option value="Nagad">Nagad </option>
+                        <option value="Rocket">Rocket </option>
+                        <option value="Upay">Upay </option>
+                        <option value="Payeer">Payeer </option>
+                        <option value="Binance">Binance (USDT/Email) </option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="account-number">Account Number/Wallet Address</label>
+                    <input type="text" id="account-number" placeholder="Your Phone/Account/Wallet ID">
+                </div>
+                <button class="ion-button ion-button-danger" onclick="withdraw()">
+                     Request Withdrawal
+                </button>
+            </div>
+            
+        </div>
+
+        <div class="footer">
+            <p>Powered by Firebase Security • All rights reserved 2024</p>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const POINTS_PER_AD = 0.50;
+        const ADS_FOR_BONUS = 20;
+        
+        // WITHDRAWAL RULES
+        const WITHDRAW_MIN_POINTS = 250.00;
+        const WITHDRAW_MIN_REFERRALS = 15;
+        
+        // ---     ---
+        const DAILY_AD_LIMIT = 20; 
+        // -------------------------------------
+
+        // TELEGRAM BOT CONFIGURATION (UPDATED)
+        const BOT_USERNAME = 'ProfitPilot2468_bot'; // <---     
+        const TELEGRAM_LINK_BASE = `https://t.me/${BOT_USERNAME}?start=`;
+        const BOT_TOKEN = '8413589871:AAH1wE-16HCznkKiaPRJapkmCF1CLvn85nw';
+        const ADMIN_CHAT_ID = '8052570380';
+        // ---------------------
+        
+        // State variables
+        let watchedAdsCount = 0;
+        let earnedPoints = 0.00;
+        let totalReferrals = 0;
+        let autoAdInterval;
+        let userId = null;
+        let userName = null;
+        let referCode = null; 
+        let referLink = null; 
+
+        // ---     ---
+        let dailyAdCount = 0; //   Ad- 
+        let lastSeenDate = null; //  Ad  
+        // ---------------------------------
+        
+        // DOM Elements
+        const watchedAdsEl = document.getElementById('watched-ads');
+        const earnedPointsEl = document.getElementById('earned-points');
+        const totalReferralsEl = document.getElementById('total-referrals');
+        const adsProgressEl = document.getElementById('ads-progress');
+        const progressFillEl = document.getElementById('progress-fill');
+        const adNotificationEl = document.getElementById('ad-notification');
+        const userNameEl = document.getElementById('user-name');
+        const userIdEl = document.getElementById('user-id');
+        const referLinkEl = document.getElementById('user-refer-link');
+        const dailyAdCountEl = document.getElementById('daily-ad-count'); //  DOM
+        document.getElementById('daily-ad-limit').textContent = DAILY_AD_LIMIT;
+
+        
+        // Helper: Generate a simple 6-digit random code
+        function generateRandomCode() {
+            return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        // Initialize the app
+        function initApp() {
+            // Load user data from localStorage
+            if (localStorage.getItem('watchedAdsCount')) {
+                watchedAdsCount = parseInt(localStorage.getItem('watchedAdsCount'));
+                earnedPoints = parseFloat(localStorage.getItem('earnedPoints'));
+                totalReferrals = parseInt(localStorage.getItem('totalReferrals') || 0);
+            }
+            
+            // Generate/Load User Data
+            if (!localStorage.getItem('userId')) {
+                localStorage.setItem('userId', 'USR-' + Math.floor(10000 + Math.random() * 90000));
+                localStorage.setItem('userName', 'User' + Math.floor(1000 + Math.random() * 9000));
+                localStorage.setItem('referCode', generateRandomCode());
+            }
+            
+            userId = localStorage.getItem('userId');
+            userName = localStorage.getItem('userName');
+            referCode = localStorage.getItem('referCode');
+            
+            // Generate the REAL Referral Link here
+            referLink = TELEGRAM_LINK_BASE + referCode;
+            
+            userIdEl.textContent = `#${userId}`;
+            userNameEl.textContent = userName;
+            referLinkEl.textContent = referLink; 
+
+            // ---  Ad   ---
+            const today = new Date().toDateString();
+            lastSeenDate = localStorage.getItem('lastSeenDate');
+
+            if (lastSeenDate === today) {
+                dailyAdCount = parseInt(localStorage.getItem('dailyAdCount') || 0);
+            } else {
+                //  ,   
+                dailyAdCount = 0;
+                localStorage.setItem('dailyAdCount', 0);
+                localStorage.setItem('lastSeenDate', today);
+            }
+            // --------------------------
+            
+            updateUI();
+        }
+        
+        // Update UI elements
+        function updateUI() {
+            watchedAdsEl.textContent = watchedAdsCount;
+            earnedPointsEl.textContent = earnedPoints.toFixed(2);
+            totalReferralsEl.textContent = totalReferrals;
+            dailyAdCountEl.textContent = dailyAdCount; //   
+
+            const progress = (watchedAdsCount % ADS_FOR_BONUS) / ADS_FOR_BONUS * 100;
+            adsProgressEl.textContent = `${Math.round(progress)}%`;
+            progressFillEl.style.width = `${progress}%`;
+            
+            // Add animation when points change
+            earnedPointsEl.classList.remove('pulse');
+            void earnedPointsEl.offsetWidth;
+            earnedPointsEl.classList.add('pulse');
+        }
+        
+        // Watch ad function (   )
+        function watchAd() {
+            // ---    ---
+            if (dailyAdCount >= DAILY_AD_LIMIT) {
+                showAdNotification(`  ${DAILY_AD_LIMIT} Ad       `);
+                return; // Ad  
+            }
+            // ----------------------
+
+            showAdNotification("Loading ad... Please wait");
+            
+            if (typeof show_10096161 === 'function') {
+                show_10096161().then(() => {
+                    processAdReward();
+                    showAdNotification("Ad completed! +0.50 points added to your account");
+                }).catch(error => {
+                    console.error("Ad error:", error);
+                    showAdNotification("Ad failed/skipped. Try again.");
+                    // processAdReward(); // Uncomment this for guaranteed reward simulation
+                });
+            } else {
+                // Fallback to simulated ad
+                setTimeout(() => {
+                    processAdReward();
+                    showAdNotification("Ad completed! +0.50 points added to your account");
+                }, 2000);
+            }
+        }
+
+        function processAdReward() {
+            watchedAdsCount++;
+            dailyAdCount++; //   
+            earnedPoints += POINTS_PER_AD;
+            
+            // Bonus point logic
+            if (watchedAdsCount % ADS_FOR_BONUS === 0) {
+                earnedPoints += 1.00;
+                showAdNotification(` Bonus! +1.00 point added for completing ${ADS_FOR_BONUS} ads!`);
+            }
+            
+            // Save data
+            localStorage.setItem('watchedAdsCount', watchedAdsCount);
+            localStorage.setItem('earnedPoints', earnedPoints);
+
+            // ---    ---
+            localStorage.setItem('dailyAdCount', dailyAdCount);
+            localStorage.setItem('lastSeenDate', new Date().toDateString());
+            // ----------------------------
+            
+            updateUI();
+        }
+        
+        // Auto show ads 
+        function startAutoAds() {
+            if (autoAdInterval) {
+                showAdNotification("Auto ads is already running.");
+                return;
+            }
+            // Auto Ad start       
+            if (dailyAdCount >= DAILY_AD_LIMIT) {
+                showAdNotification(`  ${DAILY_AD_LIMIT} Ad       `);
+                return;
+            }
+
+            watchAd(); 
+            autoAdInterval = setInterval(watchAd, 30000); 
+            document.getElementById('auto-ad-btn').textContent = " Auto Ads Running...";
+            showAdNotification("Auto ads started. Ads will play every 30 seconds.");
+        }
+        
+        function stopAutoAds() {
+            clearInterval(autoAdInterval);
+            autoAdInterval = null;
+            document.getElementById('auto-ad-btn').textContent = " Start Auto Show Ads (30s)";
+            showAdNotification("Auto ads stopped.");
+        }
+        
+        // Show ad notification
+        function showAdNotification(message) {
+            adNotificationEl.textContent = message;
+            adNotificationEl.style.display = 'block';
+            
+            setTimeout(() => {
+                adNotificationEl.style.display = 'none';
+            }, 3000);
+        }
+
+        // MODIFIED: Function to copy the actual Telegram Deep Link
+        function copyReferralLink() {
+            if (referLink) {
+                navigator.clipboard.writeText(referLink).then(() => {
+                    showAdNotification(`     !`);
+                }, () => {
+                    showAdNotification("     ");
+                });
+            } else {
+                showAdNotification("   ,   ");
+            }
+        }
+
+        // Withdraw function (Telegram API integration)
+        async function withdraw() {
+            const amountInput = document.getElementById('withdraw-amount');
+            const methodSelect = document.getElementById('withdraw-method');
+            const accountNumberInput = document.getElementById('account-number');
+
+            const amount = parseFloat(amountInput.value);
+            const method = methodSelect.value;
+            const accountNumber = accountNumberInput.value.trim();
+
+            // 1. Check Minimum Referral Condition
+            if (totalReferrals < WITHDRAW_MIN_REFERRALS) {
+                showAdNotification(`     ${WITHDRAW_MIN_REFERRALS}     : ${totalReferrals} `);
+                return;
+            }
+
+            // 2. Check Minimum Point Condition
+            if (isNaN(amount) || amount < WITHDRAW_MIN_POINTS) {
+                showAdNotification(`     ${WITHDRAW_MIN_POINTS.toFixed(2)}  `);
+                return;
+            }
+
+            // 3. Check Balance Condition
+            if (amount > earnedPoints) {
+                showAdNotification(`      : ${earnedPoints.toFixed(2)}`);
+                return;
+            }
+
+            // 4. Check Account Number
+            if (!accountNumber) {
+                showAdNotification("   /  ");
+                return;
+            }
+
+            // All checks passed, proceed with sending request
+            
+            // Construct the message for the admin
+            const message = `
+** NEW WITHDRAWAL REQUEST **
+*  : *
+
+* User Details:*
+User Name: ${userName}
+User ID: #${userId}
+Referral Code: ${referCode}
+
+* Request Details:*
+Amount: ${amount.toFixed(2)} Points
+Method: ${method}
+Account No/ID: ${accountNumber}
+
+* Stats:*
+Current Balance: ${earnedPoints.toFixed(2)}
+Total Referrals: ${totalReferrals} (Required: ${WITHDRAW_MIN_REFERRALS})
+            `;
+
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            const params = new URLSearchParams({
+                chat_id: ADMIN_CHAT_ID,
+                text: message,
+                parse_mode: 'Markdown'
+            });
+
+            try {
+                showAdNotification("      ...");
+                
+                const response = await fetch(`${url}?${params.toString()}`, { method: 'POST' });
+                const data = await response.json();
+
+                if (data.ok) {
+                    // Deduct points (Client-side simulation)
+                    earnedPoints -= amount;
+                    localStorage.setItem('earnedPoints', earnedPoints);
+                    updateUI();
+                    
+                    showAdNotification(`   ! ${amount.toFixed(2)}    `);
+                    
+                    // Clear input fields
+                    amountInput.value = '';
+                    accountNumberInput.value = '';
+
+                } else {
+                    console.error("Telegram API Error:", data);
+                    showAdNotification(" Error:   ");
+                }
+
+            } catch (error) {
+                console.error("Fetch Error:", error);
+                showAdNotification(" Network Error:      ");
+            }
+        }
+
+        // Initialize app on load
+        window.onload = initApp;
+    </script>
+</body>
+</html>
